@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول - Abdulrahman Radwan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --accent:#0ea5a3; /* teal */
+      --muted:#9aa6b2;
+    }
+    *{box-sizing:border-box;font-family:Inter, system-ui, sans-serif}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071021 0%, #07182b 100%);color:#e6eef2}
+
+    .container{width:100%;max-width:980px;padding:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(6px);display:grid;grid-template-columns:380px 1fr;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.7)}
+
+    .brand{padding:36px 28px;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(14,165,163,0.06), transparent)}
+    .avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#021018}
+    h1{margin:0;font-size:18px}
+    p.lead{margin:0;color:var(--muted);font-size:14px;text-align:center}
+
+    form{padding:36px 44px;display:flex;flex-direction:column;gap:14px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text], input[type=password]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;outline:none}
+    .row{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-block;padding:12px 16px;border-radius:10px;background:var(--accent);color:#021018;font-weight:600;border:none;cursor:pointer}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+    .foot{margin-top:18px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    .socials{display:flex;gap:10px}
+    .socials button{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .brand{padding:24px}
+      form{padding:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="region" aria-label="نموذج تسجيل الدخول">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">AR</div>
+        <h1>مرحبًا بك، عبد الرحمن رضوان</h1>
+        <p class="lead">سجل دخولك إلى لوحة التحكم الشخصية</p>
+        <div class="small">لديك سؤال؟ تواصل معنا: <span style="color:var(--accent);">abdaalmamery@gmail.com</span></div>
+      </div>
+
+      <form id="loginForm" onsubmit="return handleSubmit(event)">
+        <div>
+          <label for="user">البريد الإلكتروني أو اسم المستخدم</label>
+          <input id="user" name="user" type="text" placeholder="مثال: abdul@example.com أو abdul123" required>
+        </div>
+
+        <div>
+          <label for="pass">كلمة المرور</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="pass" name="pass" type="password" placeholder="أدخل كلمة المرور" required>
+            <button type="button" class="secondary" onclick="togglePassword()" aria-label="إظهار كلمة المرور">إظهار</button>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
+            <input type="checkbox" id="remember"> <span class="small">تذكرني</span>
+          </label>
+          <a href="#" class="small" style="color:var(--accent);text-decoration:none">نسيت كلمة المرور؟</a>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+          <button class="btn" type="submit">تسجيل الدخول</button>
+          <button type="button" class="secondary" onclick="guest()">تجربة كزائر</button>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="small" style="margin-bottom:8px">أو سجّل الدخول باستخدام</div>
+          <div class="socials">
+            <button type="button">تسجيل بجوجل</button>
+            <button type="button">تسجيل بفيسبوك</button>
+            <button type="button">تسجيل بتويتر</button>
+          </div>
+        </div>
+
+        <div class="foot">
+          <div class="small">ليس لديك حساب؟ <a href="#" style="color:var(--accent);text-decoration:none">أنشئ حسابًا</a></div>
+          <div class="small">© 2025 Abdulrahman Radwan</div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(){
+      const p = document.getElementById('pass');
+      if(p.type === 'password'){ p.type = 'text'; } else { p.type = 'password'; }
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value;
+      if(!u || !p){ alert('الرجاء ملء الحقول'); return false; }
+      // محاكاة تسجيل دخول — ضع هنا ربط الخادم الفعلي
+      alert('تم إرسال بيانات تسجيل الدخول (محاكاة)\nالمستخدم: ' + u);
+      return false;
+    }
+
+    function guest(){
+      alert('تسجيل دخول كزائر — صلاحيات محدودة (محاكاة)');
+    }
+  </script>
+</body>
+</html>
